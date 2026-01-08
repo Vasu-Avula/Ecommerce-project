@@ -1,0 +1,41 @@
+body
+{
+    font-family:Inter,sans-serif;
+    background-color:rgb(12, 21, 21);
+    color:rgb(18, 18, 18);
+    padding-top: 0px;
+
+    background-image: url(./images/A2.jpg);
+    background-repeat: no-repeat;
+    background-size: 1800px;
+    background-position-x: left;
+    background-position-y:top;
+}
+nav>{
+ display: flex;
+ align-items : center;
+ height: 100%;
+}
+nav>span{
+    position: relative;
+    top: -20px; 
+    font-size:23px;
+    font-weight:bold;
+}
+nav> img
+{
+    width:40px;
+    margin-right:10px;
+}
+header
+{   
+    height:60px;
+    background-color:rgb(133, 158, 158);
+    padding :10px 10px ;
+}
+
+main>h1
+{
+    height: 20px;
+    
+}

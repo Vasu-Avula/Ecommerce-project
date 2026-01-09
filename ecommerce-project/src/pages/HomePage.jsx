@@ -8,11 +8,11 @@ export default function HomePage()
     const[products,setProducts]= React.useState([]);
     const[cart,setCart]= React.useState([]);
     useEffect(()=>{
-        axios.get('http://localhost:3000/api/products')
+        axios.get('/api/products')
             .then((response)=>{
                 setProducts((response.data));
     });
-        axios.get('http://localhost:3000/api/cart-items')
+        axios.get('/api/cart-items')
             .then((response) =>{
                 setCart((response.data))
     })

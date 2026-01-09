@@ -6,22 +6,27 @@ import Header from '../components/Header'
 export default function HomePage()
 {
     const[products,setProducts]= React.useState([]);
+    const[cart,setCart]= React.useState([]);
     useEffect(()=>{
         axios.get('http://localhost:3000/api/products')
             .then((response)=>{
                 setProducts((response.data));
     });
+        axios.get('http://localhost:3000/api/cart-items')
+            .then((response) =>{
+                setCart((response.data))
+    })
 
     },[]);
     
     return(
     <>
     <title> Ecommerce Project</title>
-        <Header/>
+        <Header cart={cart} />
         <div className="home-page">
         <div className="products-grid">
         {products.map((product)=>{
-             return(
+            return(
                 <div key={product.id} className="product-container">
             <div className="product-image-container">
                 <img className="product-image"

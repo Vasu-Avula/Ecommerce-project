@@ -3,19 +3,16 @@ import React,{useEffect} from 'react'
 import './header.css'
 import './HomePage.css'
 import Header from '../components/Header'
-export default function HomePage()
+export default function HomePage({cart})
 {
     const[products,setProducts]= React.useState([]);
-    const[cart,setCart]= React.useState([]);
+    
     useEffect(()=>{
         axios.get('/api/products')
             .then((response)=>{
                 setProducts((response.data));
     });
-        axios.get('/api/cart-items')
-            .then((response) =>{
-                setCart((response.data))
-    })
+   
 
     },[]);
     

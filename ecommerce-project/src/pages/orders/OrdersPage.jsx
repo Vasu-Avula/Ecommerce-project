@@ -1,8 +1,9 @@
 import './OrdersPage.css'
 import axios from 'axios'
+import { Link } from 'react-router'
 import React, { useEffect, Fragment } from 'react'
-import Header from '../components/Header'
-import { formatMoney } from '../utils/money'
+import Header from '../../components/Header'
+import { formatMoney } from '../../utils/money'
 import dayjs from 'dayjs'
 export default function OrdersPage({ cart }) {
   const [orders, setOrders] = React.useState([])
@@ -70,11 +71,11 @@ export default function OrdersPage({ cart }) {
                           </div>
 
                           <div className="product-actions">
-                            <a href="/tracking">
+                            <Link to="/tracking">
                               <button className="track-package-button button-secondary">
                                 Track package
                               </button>
-                            </a>
+                            </Link>
                           </div>
                         </Fragment>
 

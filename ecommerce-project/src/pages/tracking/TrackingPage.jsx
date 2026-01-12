@@ -1,12 +1,12 @@
-import './header.css'
-import Header from '../components/Header'
+import '../header.css'
+import Header from '../../components/Header'
 import './TrackingPage.css'
-export default function TrackingPage()
+export default function TrackingPage({cart})
 {
     return(
         <>
         <title>Tracking</title>
-        <Header/>
+        <Header cart ={cart}/>
     <div className="tracking-page">
       <div className="order-tracking">
         <a className="back-to-orders-link link-primary" href="/orders">

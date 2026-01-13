@@ -5,7 +5,7 @@ import '../header.css'
 import './HomePage.css'
 import ProductGrid from './ProductGrid.jsx'
 import Header from '../../components/Header'
-export default function HomePage({ cart }) {
+export default function HomePage({ cart ,loadCart }) {
     const [products, setProducts] = React.useState([]);
 
     useEffect(() => {
@@ -21,7 +21,7 @@ export default function HomePage({ cart }) {
             <title> Ecommerce Project</title>
             <Header cart={cart} />
             <div className="home-page">
-                <ProductGrid products={products} />
+                <ProductGrid products={products} loadCart={loadCart} />
 
             </div>
         </>

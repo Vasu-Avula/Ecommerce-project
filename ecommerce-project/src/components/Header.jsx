@@ -1,6 +1,7 @@
 import {Link} from 'react-router'
 import '../pages/header.css'
-export default  function Header({cart})
+
+export default  function Header({cart=[]})
 {
   let totalQuantity=0
   cart.forEach((cartItem)=>

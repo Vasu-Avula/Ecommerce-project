@@ -5,15 +5,17 @@ import React, { useEffect, Fragment } from 'react'
 import Header from '../../components/Header'
 import { formatMoney } from '../../utils/money'
 import dayjs from 'dayjs'
+import TrackingPage from '../tracking/TrackingPage'
 export default function OrdersPage({ cart }) {
   const [orders, setOrders] = React.useState([])
   useEffect(() => {
-    axios.get('/api/orders?expand=products')
-      .then(response => {
-        setOrders(response.data)
-      })
+    const fetchOrdersData= async ()=>{
+      const response = await axios.get('/api/orders?expand=products')
+                setOrders(response.data)
+    }
+        fetchOrdersData();      
   }, [])
-  console.log(orders)
+  
 
   return (
     <>
@@ -71,11 +73,11 @@ export default function OrdersPage({ cart }) {
                           </div>
 
                           <div className="product-actions">
-                            <Link to="/tracking">
-                              <button className="track-package-button button-secondary">
+                            
+                              <button onClick={<TrackingPage/>} className="track-package-button button-secondary">
                                 Track package
                               </button>
-                            </Link>
+                            
                           </div>
                         </Fragment>
 

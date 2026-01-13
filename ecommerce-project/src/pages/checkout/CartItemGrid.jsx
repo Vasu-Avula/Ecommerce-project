@@ -1,6 +1,6 @@
 import { formatMoney } from '../../utils/money.js'
 import DeliveryOptions from './DeliveryOptions.jsx'
-export default function CartItemGrid({cartItem,deliveryOptions})
+export default function CartItemGrid({cartItem,deliveryOptions,loadCart})
 {
     return(
         <div className="cart-item-details-grid">
@@ -26,7 +26,7 @@ export default function CartItemGrid({cartItem,deliveryOptions})
                                     </span>
                                 </div>
                             </div>
-                    <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem}/>
+                    <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} loadCart ={loadCart}/>
                         </div>
     )
 }

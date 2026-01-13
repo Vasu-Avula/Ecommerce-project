@@ -8,18 +8,24 @@ import { Link } from 'react-router'
 import { formatMoney } from '../../utils/money'
 
 
-export default function CheckoutPage({ cart }) {
+export default function CheckoutPage({ cart, loadCart }) {
     const [deliveryOptions, setDeliveryOptions] = React.useState([]);
     const [paymentSummary, setPaymentSummary] = React.useState(null);
     useEffect(() => {
         const fetchCheckoutData= async()=>{
         let response =  await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
                 setDeliveryOptions(response.data)
-        response = await  axios.get('/api/payment-summary')
-               setPaymentSummary(response.data)
+        
         } 
             fetchCheckoutData();
     }, [])
+    useEffect(()=>{
+        const fetchPaymentSummary= async()=>{
+        let response = await  axios.get('/api/payment-summary')
+        setPaymentSummary(response.data)
+        }
+        fetchPaymentSummary()
+    },[cart])
     return (
         <>
             <title>Checkout</title>
@@ -46,7 +52,7 @@ export default function CheckoutPage({ cart }) {
                 <div className="page-title">Review your order</div>
 
                 <div className="checkout-grid">
-                    <OrderSummary cart={cart} deliveryOptions={deliveryOptions}/>
+                    <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart ={loadCart}/>
                     {paymentSummary && (
                         <PaymentSummary paymentSummary={paymentSummary}/>
                     )}

@@ -1,7 +1,7 @@
 import { formatMoney } from '../../utils/money.js'
 import dayjs from 'dayjs'
 import CartItemGrid from './CartItemGrid.jsx';
-export default function OrderSummary({ cart, deliveryOptions }) {
+export default function OrderSummary({ cart, deliveryOptions, loadCart }) {
     return (
         <div className="order-summary">
             {deliveryOptions.length > 0 && cart.map((cartItem) => {
@@ -15,7 +15,7 @@ export default function OrderSummary({ cart, deliveryOptions }) {
                             Delivery date: {dayjs(selectedDeliveryOption.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
                         </div>
 
-                        <CartItemGrid cartItem={cartItem} deliveryOptions={deliveryOptions}/>
+                        <CartItemGrid cartItem={cartItem} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
                     </div>
                 )
 

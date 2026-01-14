@@ -11,6 +11,7 @@ import { formatMoney } from '../../utils/money'
 export default function CheckoutPage({ cart, loadCart }) {
     const [deliveryOptions, setDeliveryOptions] = React.useState([]);
     const [paymentSummary, setPaymentSummary] = React.useState(null);
+    
     useEffect(() => {
         const fetchCheckoutData= async()=>{
         let response =  await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
@@ -54,7 +55,7 @@ export default function CheckoutPage({ cart, loadCart }) {
                 <div className="checkout-grid">
                     <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart ={loadCart}/>
                     {paymentSummary && (
-                        <PaymentSummary paymentSummary={paymentSummary}/>
+                        <PaymentSummary paymentSummary={paymentSummary} loadCart ={loadCart}/>
                     )}
 
                 </div>

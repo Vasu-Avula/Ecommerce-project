@@ -1,8 +1,15 @@
 import {formatMoney} from '../../utils/money'
 import axios from 'axios'
-export default function PaymentSummary({paymentSummary})
-{
-    const placeOrder=()=>{}
+import {useNavigate} from 'react-router'
+export default function PaymentSummary({paymentSummary,loadCart})
+{   
+    const navigate = useNavigate();
+    const createOrder= async()=>{
+      await axios.post('/api/orders');
+      await loadCart();
+      navigate('/orders');
+    };
+   
     return(
         <>
         <div className="payment-summary">
@@ -35,7 +42,7 @@ export default function PaymentSummary({paymentSummary})
                                 <div className="payment-summary-money">{formatMoney(paymentSummary.totalCostCents)}</div>
                             </div>
 
-                            <button className="place-order-button button-primary" onClick={placeOrder}>
+                            <button className="place-order-button button-primary" onClick={createOrder}>
                                 Place your order
                             </button>
                         </div>

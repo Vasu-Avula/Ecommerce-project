@@ -6,16 +6,15 @@ import Header from '../../components/Header'
 import { formatMoney } from '../../utils/money'
 import dayjs from 'dayjs'
 import TrackingPage from '../tracking/TrackingPage'
-export default function OrdersPage({ cart }) {
+export default function OrdersPage({ cart, loadCart }) {
   const [orders, setOrders] = React.useState([])
   useEffect(() => {
-    const fetchOrdersData= async ()=>{
+    const fetchOrdersData = async () => {
       const response = await axios.get('/api/orders?expand=products')
-                setOrders(response.data)
+      setOrders(response.data)
     }
-        fetchOrdersData();      
+    fetchOrdersData();
   }, [])
-  
 
   return (
     <>
@@ -50,6 +49,13 @@ export default function OrdersPage({ cart }) {
                 <div className="order-details-grid">
                   {
                     order.products.map((orderProduct) => {
+                      const addToCart = async () => {
+                        await axios.post('/api/cart-items', {
+                          productId: orderProduct.product.id,
+                          quantity: 1
+                        })
+                        await loadCart();
+                      }
                       return (
                         <Fragment key={orderProduct.id}>
                           <div className="product-image-container">
@@ -66,18 +72,18 @@ export default function OrdersPage({ cart }) {
                             <div className="product-quantity">
                               Quantity: {orderProduct.quantity}
                             </div>
-                            <button className="buy-again-button button-primary">
+                            <button className="buy-again-button button-primary" onClick={addToCart}>
                               <img className="buy-again-icon" src="images/icons/buy-again.png" />
                               <span className="buy-again-message">Add to Cart</span>
                             </button>
                           </div>
 
                           <div className="product-actions">
-                            
-                              <button onClick={<TrackingPage/>} className="track-package-button button-secondary">
-                                Track package
-                              </button>
-                            
+
+                            <button onClick={<TrackingPage />} className="track-package-button button-secondary">
+                              Track package
+                            </button>
+
                           </div>
                         </Fragment>
 

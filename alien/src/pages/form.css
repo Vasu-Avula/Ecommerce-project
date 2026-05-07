@@ -1,0 +1,146 @@
+/* Base text color */
+body {
+    color: #000;
+    margin: 0;
+    padding: 0;
+}
+/* Fix black background in input fields (Chrome / Edge) */
+input,
+textarea,
+select {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* Chrome autofill override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #000000 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Main container */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(154, 187, 210, 0.1);
+}
+
+/* Form styling */
+.container form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* Labels */
+.container form label {
+    width: 100%;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Inputs */
+.container form input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+}
+
+.container form input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 6px rgba(52, 152, 219, 0.3);
+}
+
+/* Submit button */
+button[type="submit"] {
+    margin-top: 15px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #2ecc71;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #27ae60;
+}
+
+/* Get All Details button */
+button[type="button"] {
+    background-color: #2ecc71;
+    color: black;
+    display: block;
+    margin: 0 auto 25px auto;
+    padding: 10px 30px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button[type="button"]:hover {
+    background-color: #27ae60;
+}
+
+/* Section heading */
+h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+/* Alien list */
+ul {
+    list-style: none;
+    padding: 0;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Individual record */
+li {
+    background: white;
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+li:hover {
+    background-color: #f1f8ff;
+}
+
+/* Responsive support */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
